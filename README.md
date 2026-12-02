@@ -38,6 +38,21 @@ Six-element Yagi → coax/BNC-to-SMA → ADALM-Pluto SDR → USB → Python/Spyd
 | Power integration | **433.87–433.97 MHz** (uncalibrated sample power) |
 
 
+## VNA impedance match at 432.0 MHz (reported reading)
+
+A user-transcribed VNA marker reading gives **Z = 45.8 − j13.2 Ω** at **432.0 MHz**. Assuming this is series resistance/reactance with a **50 Ω reference**, the **calculated** matching figures are:
+
+| Metric | Value |
+|---|---:|
+| Resistance | **45.8 Ω** (reported) |
+| Reactance | **−13.2 Ω** (reported; capacitive) |
+| VSWR | **≈ 1.33:1** (calculated) |
+| S11 | **≈ −16.88 dB** (calculated) |
+| Return loss | **≈ 16.88 dB** (calculated) |
+| Reflected power | **≈ 2.05%** (calculated) |
+
+These indicate a promising **impedance match at 432 MHz**, not calibrated antenna gain or transmit power. The earlier reported “S11 = 1.33 dB” has not been reconciled with these results; it might refer to VSWR rather than S11 in dB. VNA calibration, reference plane and labeled marker/export remain unverified. [Details and limitations](hardware/README.md#reported-4320-mhz-impedance-marker-and-calculated-match).
+
 ## View the complete result gallery
 
 **[Open all five individual sweep graphs, the FFT/PSD MHz screenshots, original polar plots, and CSV files](results/README.md).**
@@ -98,7 +113,7 @@ To acquire **new physical measurements**, follow [the receiver documentation](sr
 
 **Demonstrated:** Constructed antenna, detected reference carrier, IQ acquisition, FFT, Welch PSD integration, transmitter ON/OFF comparisons, repeated manual physical sweeps, statistical analysis and engineering documentation.
 
-**Not demonstrated:** calibrated dBm/dBi values, independent CC1101 frequency accuracy, absolute antenna gain, validated free-space radiation pattern, reliable null direction/beamwidth or independently verified S11 at the test frequency. The original 440 MHz design predicts **8.917 dBd** gain and **47.4°** horizontal beamwidth; these are supplied design-software predictions **not measured project results**.
+**Not demonstrated:** calibrated dBm/dBi values, independent CC1101 frequency accuracy, absolute antenna gain, validated free-space radiation pattern, reliable null direction/beamwidth or independently verified VNA calibration/reference-plane data at the test frequency. The original 440 MHz design predicts **8.917 dBd** gain and **47.4°** horizontal beamwidth; these are supplied design-software predictions **not measured project results**.
 
 The experiment was indoors with handheld positioning, furniture, a nearby Christmas tree and potentially changing cable geometry; no specific object has been established as the cause of multipath.
 
